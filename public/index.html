@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--META-->
+  <title>¿Quién es mejor? — Vota y mira el ranking en directo</title>
+  <!--/META-->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <!-- AdSense: cuando te aprueben, pega aquí su <script> y pon "adsEnabled": true en config.json -->
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#/"><span class="logo-q">¿</span>Quién es <em>mejor</em><span class="logo-q">?</span></a>
+    <nav id="cats" class="cats" aria-label="Categorías"></nav>
+  </header>
+
+  <main id="app" class="app"></main>
+
+  <div class="ad-slot" id="ad-bottom" hidden>Anuncio</div>
+
+  <footer class="foot">
+    <p id="tagline"></p>
+    <p class="links" id="links"></p>
+    <p class="small"><span id="total">0</span> votos en total · Los nombres pertenecen a sus dueños; web de fans sin relación oficial.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "siteName": "¿Quién es mejor?",
+  "siteUrl": "",
+  "tagline":"Tú decides. El ranking se mueve en directo.",
+  "links": [
+    { "label": "YouTube", "url": "https://www.youtube.com/@janeshooorts" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@janeshooorts" }
+  ],
+  "adsEnabled": false
+}

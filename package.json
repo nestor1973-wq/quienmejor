@@ -1,0 +1,18 @@
+{
+  "name": "quien-es-mejor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de duelos y rankings en directo",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node reset-votes.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
