@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { client, stmt, init, where } from './db.js';
 import { duelSvg, rankSvg, toPng } from './og.js';
+import { statsPage } from './stats.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -18,7 +19,10 @@ const SECRET = process.env.SECRET ||
   (existsSync(SECRET_FILE) ? readFileSync(SECRET_FILE, 'utf8') :
     (() => { const s = randomBytes(32).toString('hex'); writeFileSync(SECRET_FILE, s); return s; })());
 
-const K = 24;                    // fuerza del Elo
+// Clave de la página de estadísticas (en internet va en la variable STATS_KEY; en tu PC vale "local")
+const STATS_KEY = process.env.STATS_KEY || (process.env.RENDER ? '' : 'local');
+
+const K = 24;                   // fuerza del Elo
 const VOTES_PER_MIN = 40;        // límite por IP
 const TOKEN_TTL = 10 * 60_000;   // un duelo caduca a los 10 min
 
@@ -203,6 +207,13 @@ const server = http.createServer(async (req, res) => {
     const p = url.pathname;
 
     if (p === '/healthz') return send(res, 200, { ok: true });
+
+    // Estadísticas privadas:  /stats?clave=...
+    if (p === '/stats') {
+      if (!STATS_KEY || url.searchParams.get('clave') !== STATS_KEY) return send(res, 404, 'No encontrado', 'text/plain; charset=utf-8');
+      return send(res, 200, await statsPage({ yourHash: hashIp(clientIp(req)), categories: seed.categories }),
+        'text/html; charset=utf-8');
+    }
 
     if (p === '/api/config') return send(res, 200, {
       ...config,
