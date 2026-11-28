@@ -312,3 +312,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => console.log(`¿Quién es mejor? → http://localhost:${PORT}  ·  votos en ${where}`));
+
+// Render gratis se duerme tras 15 min sin visitas: la web se visita sola cada 10 min para seguir despierta
+if (process.env.RENDER_EXTERNAL_URL) {
+  setInterval(() => { fetch(`${process.env.RENDER_EXTERNAL_URL}/healthz`).catch(() => {}); }, 10 * 60_000);
+}
